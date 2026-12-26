@@ -2,14 +2,35 @@
 
 For maintainers, and for anyone who publishes a fork. Contributors don't need any of this.
 
-## Without a certificate
+## Automatic releases
+
+Merging a pull request into `main` is all it takes. [CI](../.github/workflows/ci.yml) runs the checks, reads the title of every
+change since the last release, and publishes a new version if one of them calls for it:
+
+| Title starts with | Example | Next version after 1.2.3 |
+|---|---|---|
+| `fix`, `perf` or `revert` | `fix(panel): line up the values` | 1.2.4 |
+| `feat` | `feat(gpu): show power` | 1.3.0 |
+| any type with `!` | `feat!: require macOS 27` | 2.0.0 |
+| `docs`, `test`, `chore`, `ci`, `refactor` or `build` | `docs: explain widgets` | No release |
+
+The version comes from the last tag, so there is no number to change in the project. If a check fails, nothing is published.
+People see the new version when they click **Check for Updates**.
+
+To try the release build without publishing, open **Actions > CI > Run workflow** and leave "Publish" off. Turn it on to
+publish changes that are already on `main`.
+
+Try the app yourself before you merge a change to fan control, the installer or the panel, because no check covers those on
+real hardware.
+
+## Build a release by hand
 
 ```sh
-scripts/release.sh
+VELA_VERSION=1.2.3 scripts/release.sh
 ```
 
-This builds `dist/Vela-<version>.zip` and its `.sha256` file. The app is ad-hoc signed, so people must
-[allow it by hand](INSTALL.md#3-open-it-the-first-time).
+This builds `dist/Vela-1.2.3.zip` and its `.sha256` file, and publishes nothing. The app is ad-hoc signed, so people must
+[allow it by hand](INSTALL.md#3-open-it-the-first-time). Automatic releases are built the same way.
 
 ## With an Apple certificate
 
@@ -41,6 +62,7 @@ Never commit certificates, passwords or `.p8` keys. Back up the certificate and 
 ```sh
 VELA_SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)" \
 VELA_NOTARY_PROFILE=vela-notary \
+VELA_VERSION=1.2.3 \
 scripts/release.sh
 ```
 
@@ -62,20 +84,11 @@ The second command should say `source=Notarized Developer ID`. If Apple rejects 
 xcrun notarytool log <submission-id> --keychain-profile vela-notary
 ```
 
-When releases are notarized, update the install steps in the README, `docs/INSTALL.md` and the release notes. The fan helper
+Automatic releases don't sign with a certificate yet. To add that, store the certificate and the notary login as repository
+secrets, and import them in the `release` job before it builds.
+
+When releases are notarized, update the install steps in the README, `docs/INSTALL.md` and `.github/release-notes.md`. The fan helper
 still asks for a password after each update, because Vela compares the installed helper with its own copy.
-
-## Publish a version
-
-1. Set `MARKETING_VERSION` and raise `CURRENT_PROJECT_VERSION` in `Config/Shared.xcconfig`, and merge that to `main`.
-2. Run the tests and `scripts/release.sh` on that commit.
-3. Open the zip on a Mac and try it: menu bar, panel, Settings, a widget and fan control.
-4. Tag and publish. Vela's update check reads the latest release, so the tag must be `v` and the version:
-
-   ```sh
-   git tag -a v1.2.3 -m "Vela 1.2.3" && git push origin v1.2.3
-   gh release create v1.2.3 dist/Vela-1.2.3.zip dist/Vela-1.2.3.zip.sha256 --title "Vela 1.2.3" --generate-notes
-   ```
 
 ## Publishing a fork
 

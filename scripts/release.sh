@@ -1,13 +1,19 @@
 #!/bin/bash
 # Builds dist/Vela-<version>.zip and its checksum. Publishes nothing.
 #
+# VELA_VERSION, such as 1.2.3, replaces the version in Config/Shared.xcconfig.
 # Without credentials the app is ad-hoc signed. To sign and notarize, set:
 #   VELA_SIGN_IDENTITY   for example "Developer ID Application: Name (TEAMID)"
 #   VELA_NOTARY_PROFILE  a profile saved with "xcrun notarytool store-credentials"
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-version=$(sed -n 's/^MARKETING_VERSION = //p' Config/Shared.xcconfig)
+version="${VELA_VERSION:-$(sed -n 's/^MARKETING_VERSION = //p' Config/Shared.xcconfig)}"
+if ! [[ "$version" =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)$ ]]; then
+    echo "Not a version: $version" >&2
+    exit 1
+fi
+build=$((BASH_REMATCH[1] * 10000 + BASH_REMATCH[2] * 100 + BASH_REMATCH[3]))
 identity="${VELA_SIGN_IDENTITY:--}"
 profile="${VELA_NOTARY_PROFILE:-}"
 derived=build/release
@@ -22,7 +28,10 @@ fi
 mkdir -p dist
 rm -f "$zip" "$zip.sha256"
 
-settings=(CODE_SIGN_IDENTITY="$identity" CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO)
+settings=(
+    MARKETING_VERSION="$version" CURRENT_PROJECT_VERSION="$build"
+    CODE_SIGN_IDENTITY="$identity" CODE_SIGN_INJECT_BASE_ENTITLEMENTS=NO
+)
 [ "$identity" = "-" ] || settings+=(OTHER_CODE_SIGN_FLAGS="--options=runtime --timestamp")
 
 xcodebuild -project Vela.xcodeproj -scheme Vela -configuration Release \

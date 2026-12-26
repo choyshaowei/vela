@@ -55,7 +55,8 @@ or discussion first so we can agree on it.
    ```
 
    If the second command reports missing strings, run it again with `--fix`.
-4. Write commit messages like `fix(panel): line up the values`. Common types are `feat`, `fix`, `docs`, `test` and `chore`.
+4. Give the pull request a title like `fix(panel): line up the values`. Start with `feat`, `fix`, `perf`, `docs`, `test`,
+   `refactor`, `build`, `ci` or `chore`. The title decides the next version: merging a `fix` or `feat` publishes a release.
 5. Open the pull request against `main` and fill in the template. Add screenshots in light and dark mode for visual changes.
 
 Checks run once the pull request is marked ready for review, so use a draft while you're still working. A maintainer may need
