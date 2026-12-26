@@ -18,15 +18,22 @@ The version comes from the last tag, so there is no number to change in the proj
 `Config/Shared.xcconfig`. If a check fails, nothing is published.
 People see the new version when they click **Check for Updates**.
 
-`main` accepts changes only through pull requests, from maintainers too. The `test` and `title` checks must pass, and every
-review comment must be resolved. Published releases and their tags can't be changed, so fix a bad release with a new one.
-
 To try the release build without publishing, open **Actions > CI > Run workflow** and leave "Publish" off. It builds
 only when a change since the last release calls for a new version. Turn "Publish" on to release changes that are already on
 `main`.
 
 Try the app yourself before you merge a change to fan control, the installer or the panel, because no check covers those on
 real hardware.
+
+## Who can merge
+
+- Anyone can open a pull request, but only people with write access can merge one.
+- Every change to `main` goes through a pull request and needs approval from an owner listed in
+  [CODEOWNERS](../.github/CODEOWNERS). New commits after an approval need a new one.
+- The `test` and `title` checks must pass and every review comment must be resolved. Nobody can skip this.
+- The repository owner can't approve their own pull request, so they choose **Merge without waiting for requirements to be
+  met** instead. That skips only the approval.
+- Published releases and their tags can't be changed, so fix a bad release with a new one.
 
 ## Build a release by hand
 

@@ -61,7 +61,8 @@ or discussion first so we can agree on it.
 5. Open the pull request against `main` and fill in the template. Add screenshots in light and dark mode for visual changes.
 
 Checks run once the pull request is marked ready for review, so use a draft while you're still working. A maintainer may need
-to approve the run for your first contribution. A maintainer reviews every pull request and squashes it into one commit.
+to approve the run for your first contribution. Nothing merges without a maintainer's approval and passing
+checks. Each pull request becomes one commit.
 
 By contributing, you agree that your work is released under the [MIT license](LICENSE).
 
