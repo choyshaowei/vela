@@ -138,4 +138,16 @@ struct FanControlTests {
         control.update(fixed)
         #expect(await wait { control.isUnreachable })
     }
+
+    @Test func isOfferedOnlyWithAMeasuredTemperature() {
+        let missing = FanControl(service: .fixed(.missing))
+        var sensors = SensorReading(cpuTemperature: 50, gpuTemperature: 45)
+        #expect(missing.isOffered(for: sensors))
+        sensors.estimatedTemperatures = [.gpu]
+        #expect(missing.isOffered(for: sensors))
+        sensors.estimatedTemperatures = [.cpu]
+        #expect(!missing.isOffered(for: sensors))
+        #expect(!missing.isOffered(for: SensorReading()) && !missing.isOffered(for: nil))
+        #expect(FanControl(service: .fixed(.ready)).isOffered(for: sensors))
+    }
 }

@@ -40,6 +40,13 @@ public final class FanControl {
         conflictingApp = service.conflictingApp()
     }
 
+    /// The helper refuses to work with an estimated CPU temperature, so on such a Mac installing it would be pointless.
+    func isOffered(for sensors: SensorReading?) -> Bool {
+        guard helper != .ready else { return true }
+        guard let sensors else { return false }
+        return sensors.cpuTemperature != nil && !sensors.estimatedTemperatures.contains(.cpu)
+    }
+
     /// Call when Settings or the panel appears, because the helper can change outside Vela.
     public func refresh() {
         let current = service.state()

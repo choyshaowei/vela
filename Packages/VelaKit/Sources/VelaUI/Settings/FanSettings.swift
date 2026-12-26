@@ -79,8 +79,8 @@ struct FanSettings: View {
         SettingsRow("Fan helper", description: helperDescription) {
             HStack {
                 switch control.helper {
-                case .missing: Button("Install…") { control.install() }
-                case .outdated: Button("Update…") { control.install() }
+                case .missing: Button("Install…") { control.install() }.disabled(!isOffered)
+                case .outdated: Button("Update…") { control.install() }.disabled(!isOffered)
                 case .ready: EmptyView()
                 }
                 if control.helper != .missing {
@@ -98,8 +98,11 @@ struct FanSettings: View {
         }
     }
 
+    private var isOffered: Bool { control.isOffered(for: store.sensors) }
+
     private var helperDescription: LocalizedStringKey {
-        switch control.helper {
+        if store.sensors != nil, !isOffered { return FanControlFailure.temperatureUnavailable.explanation }
+        return switch control.helper {
         case .missing: "Not installed"
         case .outdated: "Needs an update to work with this version of Vela"
         case .ready: "Installed"
