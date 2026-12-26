@@ -2,6 +2,15 @@
 
 Vela needs macOS 26 or later on a Mac with Apple silicon.
 
+## With Homebrew
+
+```sh
+brew install --cask choyshaowei/tap/vela
+```
+
+Homebrew checks the download and puts Vela in Applications, so go straight to
+[step 3](#3-open-it-the-first-time).
+
 ## 1. Download
 
 Get `Vela-<version>.zip` from the [Releases page](https://github.com/choyshaowei/vela/releases). Don't use copies from
@@ -14,8 +23,8 @@ cd ~/Downloads
 shasum -a 256 -c Vela-*.zip.sha256
 ```
 
-It should end with `OK`. If Safari already opened the zip for you, move it from the
-Trash back to Downloads first.
+It should end with `OK`. If Safari already opened the zip for you, move it from the Trash
+back to Downloads first.
 
 ## 2. Move it to Applications
 
@@ -57,13 +66,16 @@ After each update, go to Settings > Fans again and click **Update…**. Until th
 2. Download the new version, quit Vela, and replace the copy in Applications.
 3. Open it and allow it again as in step 3 above.
 
+If you installed Vela with Homebrew, run `brew update` and `brew upgrade --cask choyshaowei/tap/vela` instead of steps 1
+and 2. A new version reaches Homebrew within a few hours.
+
 Your settings are kept.
 
 ## Remove
 
 1. If you installed the fan helper, go to Settings > Fans and click **Remove…** first. macOS doesn't remove it with the app.
 2. Turn off **Launch at login** in Settings > General, then quit Vela.
-3. Move Vela from Applications to the Trash.
+3. Move Vela from Applications to the Trash, or run `brew uninstall --cask vela` if you installed it with Homebrew.
 
 To delete its settings too, run `defaults delete com.shaoweichoy.vela` in Terminal.
 

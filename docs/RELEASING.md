@@ -25,6 +25,12 @@ only when a change since the last release calls for a new version. Turn "Publish
 Try the app yourself before you merge a change to fan control, the installer or the panel, because no check covers those on
 real hardware.
 
+## Homebrew
+
+[choyshaowei/homebrew-tap](https://github.com/choyshaowei/homebrew-tap) checks for a new release every three hours and
+updates itself. To update it right away, open **Actions > Update Vela > Run workflow** there. GitHub turns off scheduled
+workflows after 60 days without activity in a repository and emails the owner first, so turn it on again if that happens.
+
 ## Who can merge
 
 - Anyone can open a pull request, but only people with write access can merge one.
