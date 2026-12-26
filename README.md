@@ -25,8 +25,8 @@ disk, battery, temperatures and fans at a glance. Built for Apple silicon and ma
 
 - **Menu bar:** CPU, GPU, Neural Engine, memory, network, disk, battery and fans. Choose the order, icons and
   values for each, and graphs for the live ones.
-- **Panel:** live graphs, temperatures, the busiest processes and a way to quit them, disks you can eject, and Bluetooth battery levels. Click a
-  tile for more detail.
+- **Panel:** live graphs, temperatures, the busiest processes and a way to quit them, disks you can eject, and Bluetooth
+  battery levels. Click a tile for more detail.
 - **Widgets:** CPU, memory, battery and network, for the desktop and Notification Center.
 - **Fan control:** a fixed speed, one that follows the temperature, or a quick Full Blast button, with macOS back in charge
   when Vela quits.
