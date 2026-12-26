@@ -1,0 +1,692 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ (not connected)" : {
+
+    },
+    "%@ free" : {
+
+    },
+    "%@ is also open. Quit it, or the two will keep changing each other's speeds." : {
+
+    },
+    "%@ is no longer running." : {
+
+    },
+    "%@ of %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@"
+          }
+        }
+      }
+    },
+    "%@ of %@ used" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ of %2$@ used"
+          }
+        }
+      }
+    },
+    "%@ remaining" : {
+
+    },
+    "%@ until full" : {
+
+    },
+    "%@ used" : {
+
+    },
+    "%lld connected" : {
+
+    },
+    "%lld cores" : {
+
+    },
+    "About" : {
+
+    },
+    "Activity Monitor" : {
+
+    },
+    "Allow Vela in System Settings to finish." : {
+
+    },
+    "Another user's copy of Vela controls the fans." : {
+
+    },
+    "App memory" : {
+
+    },
+    "Appearance" : {
+
+    },
+    "Automatic" : {
+
+    },
+    "Average" : {
+
+    },
+    "Battery" : {
+
+    },
+    "Bluetooth" : {
+
+    },
+    "By temperature" : {
+
+    },
+    "Cached files" : {
+
+    },
+    "Cancel" : {
+
+    },
+    "Capacity (mAh)" : {
+
+    },
+    "Case" : {
+
+    },
+    "Celsius (°C)" : {
+
+    },
+    "Charge" : {
+
+    },
+    "Charging" : {
+
+    },
+    "Charging, %@ until full" : {
+
+    },
+    "Check for Updates" : {
+
+    },
+    "Checking for updates…" : {
+
+    },
+    "Chip" : {
+
+    },
+    "Choose at least one value to show." : {
+
+    },
+    "Choose what appears here in Settings." : {
+
+    },
+    "Components in the menu bar" : {
+
+    },
+    "Components in the panel" : {
+
+    },
+    "Compressed" : {
+
+    },
+    "Condition" : {
+
+    },
+    "Cores" : {
+
+    },
+    "Could not check for updates. Try again later." : {
+
+    },
+    "CPU" : {
+
+    },
+    "CPU temperature" : {
+
+    },
+    "CPU usage" : {
+
+    },
+    "CPU usage is not available." : {
+
+    },
+    "Cycle count" : {
+
+    },
+    "Dark" : {
+
+    },
+    "Disk" : {
+
+    },
+    "Dismiss" : {
+
+    },
+    "Display battery information" : {
+
+    },
+    "Display CPU information" : {
+
+    },
+    "Display memory information" : {
+
+    },
+    "Display network information" : {
+
+    },
+    "Download" : {
+
+    },
+    "Drag to reorder, or select a row and press ⌥⌘↑ or ⌥⌘↓." : {
+
+    },
+    "Eject %@" : {
+
+    },
+    "Ejecting" : {
+
+    },
+    "Estimated from how much of the time the Neural Engine needs fast memory." : {
+
+    },
+    "Estimated on this Mac: %@" : {
+
+    },
+    "Fahrenheit (°F)" : {
+
+    },
+    "Fan" : {
+
+    },
+    "Fan %lld" : {
+
+    },
+    "Fan 1" : {
+
+    },
+    "Fan 2" : {
+
+    },
+    "Fan control" : {
+
+    },
+    "Fan helper" : {
+
+    },
+    "Fans" : {
+
+    },
+    "Fixed speed" : {
+
+    },
+    "Font" : {
+
+    },
+    "Force Quit" : {
+
+    },
+    "Force quit %@?" : {
+
+    },
+    "Free" : {
+
+    },
+    "Full Blast" : {
+
+    },
+    "Full speed at" : {
+
+    },
+    "Fully charged" : {
+
+    },
+    "General" : {
+
+    },
+    "Geometry" : {
+
+    },
+    "GPU" : {
+
+    },
+    "GPU temperature" : {
+
+    },
+    "Graph" : {
+
+    },
+    "Hides details" : {
+
+    },
+    "Hottest of CPU and GPU" : {
+
+    },
+    "Icon" : {
+
+    },
+    "Install…" : {
+
+    },
+    "Installed" : {
+
+    },
+    "Interface" : {
+
+    },
+    "Kelvin (K)" : {
+
+    },
+    "L" : {
+      "comment" : "Short for the left earbud, before its battery level."
+    },
+    "Launch at login" : {
+
+    },
+    "Layout" : {
+
+    },
+    "Less frequent updates use less energy." : {
+
+    },
+    "License" : {
+
+    },
+    "Light" : {
+
+    },
+    "Load average" : {
+
+    },
+    "Load average (1 min)" : {
+
+    },
+    "Load average (5 min)" : {
+
+    },
+    "Load average (15 min)" : {
+
+    },
+    "Load averages" : {
+
+    },
+    "Loading…" : {
+
+    },
+    "macOS controls the fans, and can stop them when your Mac is cool." : {
+
+    },
+    "macOS did not let Vela quit %@." : {
+
+    },
+    "macOS kept control of the fans." : {
+
+    },
+    "macOS reports the GPU as a whole, not each core." : {
+
+    },
+    "macOS will control the fans again." : {
+
+    },
+    "Maximum capacity" : {
+
+    },
+    "Memory" : {
+
+    },
+    "Memory usage" : {
+
+    },
+    "Memory usage is not available." : {
+
+    },
+    "Menu Bar" : {
+
+    },
+    "Menu bar preview" : {
+
+    },
+    "Monospaced" : {
+
+    },
+    "Move Down" : {
+
+    },
+    "Move Up" : {
+
+    },
+    "Needs an update to work with this version of Vela" : {
+
+    },
+    "Network" : {
+
+    },
+    "Network interface" : {
+
+    },
+    "Neural Engine" : {
+
+    },
+    "No activity" : {
+
+    },
+    "No data yet" : {
+
+    },
+    "No devices connected" : {
+
+    },
+    "No network connection." : {
+
+    },
+    "Normal" : {
+
+    },
+    "not available" : {
+
+    },
+    "Not available" : {
+
+    },
+    "Not available on this Mac" : {
+
+    },
+    "Not available on this Mac: %@" : {
+
+    },
+    "Not installed" : {
+
+    },
+    "Nothing to show" : {
+
+    },
+    "Now" : {
+
+    },
+    "Off" : {
+
+    },
+    "OK" : {
+
+    },
+    "On" : {
+
+    },
+    "On battery power" : {
+
+    },
+    "One line" : {
+
+    },
+    "Only an administrator can change fan speeds, so Vela installs a small helper for it. It runs only while Vela controls the fans." : {
+
+    },
+    "Open Login Items…" : {
+
+    },
+    "Open Settings" : {
+
+    },
+    "Overall" : {
+
+    },
+    "Panel" : {
+
+    },
+    "Percentage" : {
+
+    },
+    "Plugged in, not charging" : {
+
+    },
+    "Power" : {
+
+    },
+    "Power adapter" : {
+
+    },
+    "Power source" : {
+
+    },
+    "Quit" : {
+
+    },
+    "Quit %@?" : {
+
+    },
+    "R" : {
+      "comment" : "Short for the right earbud, before its battery level."
+    },
+    "Remove" : {
+
+    },
+    "Remove the fan helper?" : {
+
+    },
+    "Remove…" : {
+
+    },
+    "Rendering" : {
+
+    },
+    "Report a missing or wrong reading" : {
+
+    },
+    "Reset" : {
+
+    },
+    "Reset all settings to their defaults?" : {
+
+    },
+    "Reset to Defaults…" : {
+
+    },
+    "Reveal in Finder" : {
+
+    },
+    "Runs the fans at full speed until you turn it off or quit Vela." : {
+
+    },
+    "See how your Mac is doing, right from the menu bar." : {
+
+    },
+    "Sensor" : {
+
+    },
+    "Service recommended" : {
+
+    },
+    "Set Up Fan Control…" : {
+
+    },
+    "Settings…" : {
+
+    },
+    "Show in panel" : {
+
+    },
+    "Show metrics in menu bar" : {
+
+    },
+    "Show top processes" : {
+
+    },
+    "Show top processes for %@" : {
+
+    },
+    "Shows details" : {
+
+    },
+    "Some readings are limited on this Mac." : {
+
+    },
+    "Source code" : {
+
+    },
+    "Speed" : {
+
+    },
+    "Speed up above" : {
+
+    },
+    "Standard" : {
+
+    },
+    "Start" : {
+
+    },
+    "Startup disk" : {
+
+    },
+    "Status" : {
+
+    },
+    "Stop" : {
+
+    },
+    "Swap used" : {
+
+    },
+    "System" : {
+
+    },
+    "System power" : {
+
+    },
+    "Taking over the fans…" : {
+
+    },
+    "Temperature" : {
+
+    },
+    "Temperature (estimated)" : {
+
+    },
+    "Text" : {
+
+    },
+    "Text shown in the menu bar" : {
+
+    },
+    "The arrows next to the speeds take the place of the icon." : {
+
+    },
+    "The fans never stop in this mode. If your Mac reaches %@, they run at full speed. macOS takes over again when you quit Vela." : {
+
+    },
+    "The helper could not be changed. %@" : {
+
+    },
+    "Third-party notices" : {
+
+    },
+    "This copy of Vela has no valid signature, so it can't install the helper." : {
+
+    },
+    "This Mac doesn't report how busy the Neural Engine is." : {
+
+    },
+    "This Mac has no battery." : {
+
+    },
+    "Time remaining" : {
+
+    },
+    "Top processes" : {
+
+    },
+    "Total" : {
+
+    },
+    "Total downloaded" : {
+
+    },
+    "Total uploaded" : {
+
+    },
+    "Try Again" : {
+
+    },
+    "Turn on the icon, graph or text to see this in the menu bar." : {
+
+    },
+    "Two lines" : {
+
+    },
+    "Unsaved changes will be lost." : {
+
+    },
+    "Update every" : {
+
+    },
+    "Update…" : {
+
+    },
+    "Updated %@" : {
+
+    },
+    "Updates" : {
+
+    },
+    "Upload" : {
+
+    },
+    "Usage per core" : {
+
+    },
+    "Usage percentage" : {
+
+    },
+    "Used" : {
+
+    },
+    "User" : {
+
+    },
+    "Vela %@ is available." : {
+
+    },
+    "Vela can read everything it needs on this Mac." : {
+
+    },
+    "Vela can't measure this Mac's CPU temperature exactly, so it leaves the fans to macOS." : {
+
+    },
+    "Vela can't reach its fan helper." : {
+
+    },
+    "Vela contacts GitHub only when you check for updates." : {
+
+    },
+    "Vela couldn't give the fans back to macOS yet, and keeps trying. Restart your Mac if this stays." : {
+
+    },
+    "Vela has no public releases yet." : {
+
+    },
+    "Vela is up to date." : {
+
+    },
+    "Vela wants to install its fan helper." : {
+
+    },
+    "Vela wants to remove its fan helper." : {
+
+    },
+    "Version %@" : {
+
+    },
+    "View Release" : {
+
+    },
+    "Wired" : {
+
+    },
+    "Your Mac is very hot, so the fans run at full speed." : {
+
+    },
+    "Your menu bar and panel layout will be lost. Launch at login does not change." : {
+
+    }
+  },
+  "version" : "1.0"
+}
