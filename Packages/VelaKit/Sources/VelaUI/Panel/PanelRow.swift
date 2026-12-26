@@ -74,7 +74,7 @@ struct ComponentRows: View {
             default:
                 componentRow()
             }
-            if summary.component == .fan, let fanControl {
+            if summary.component == .fan, let fanControl, fanControl.isOffered(for: store.sensors) {
                 FanControlBar(policy: $fanPolicy, control: fanControl, openSettings: actions.openSettings)
                     .padding(.leading, Design.rowTextInset - Design.cardPadding)
                     .padding(.top, summary.caption == nil ? -4 : 2)
