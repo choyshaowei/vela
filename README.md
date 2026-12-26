@@ -1,6 +1,14 @@
 # Vela
 
-A native system monitor for the macOS menu bar.
+**A free, open source system monitor and fan control for the Mac menu bar.** See CPU, GPU, Neural Engine, memory, network,
+disk, battery, temperatures and fans at a glance. Built for Apple silicon and macOS 26 or later.
+
+[Download](https://github.com/choyshaowei/vela/releases/latest) · [Install guide](docs/INSTALL.md) ·
+[Supported Macs](#supported-macs) · [Contribute](CONTRIBUTING.md)
+
+> [!NOTE]
+> Vela is new. It has only been tested on an M3 Max, and Apple hasn't notarized it yet, so macOS blocks it until you
+> [allow it in System Settings](docs/INSTALL.md#3-open-it-the-first-time).
 
 <p>
   <picture>
@@ -17,12 +25,14 @@ A native system monitor for the macOS menu bar.
 
 - **Menu bar:** CPU, GPU, Neural Engine, memory, network, disk, battery and fans. Choose the order, icons and
   values for each, and graphs for the live ones.
-- **Panel:** live graphs, temperatures, the busiest processes, disks you can eject, and Bluetooth battery levels. Click a
+- **Panel:** live graphs, temperatures, the busiest processes and a way to quit them, disks you can eject, and Bluetooth battery levels. Click a
   tile for more detail.
 - **Widgets:** CPU, memory, battery and network, for the desktop and Notification Center.
 - **Fan control:** a fixed speed, one that follows the temperature, or a quick Full Blast button, with macOS back in charge
   when Vela quits.
-- **Private and light:** no third-party code, no analytics, and no internet use except when you check for updates.
+- **Private:** no analytics, no third-party dependencies, and no internet use except when you check for updates.
+
+Vela has no history or alerts yet, and it's in English only.
 
 ## Install
 
@@ -59,13 +69,13 @@ Vela, because macOS doesn't remove it with the app.
 
 ## Supported Macs
 
-Vela runs on every Mac with Apple silicon that has macOS 26 or later. So far it has only been tested on an M3 Max, so
+Vela is made for every Mac with Apple silicon and macOS 26 or later. So far it has only been tested on an M3 Max, so
 [reports from other Macs](https://github.com/choyshaowei/vela/issues/new/choose) are very welcome.
 
 | Reading | M1 to M6, and A18 Pro | Newer chips |
 |---|---|---|
-| CPU, GPU, memory, network, disk | Yes | Expected to work |
-| CPU and GPU temperature | Yes, from each chip's own sensors | Estimated, usually a little cool |
+| CPU, GPU, memory, network, disk | Expected to work | Expected to work |
+| CPU and GPU temperature | From each chip's own sensors, confirmed only on M3 Max | Estimated, usually a little cool |
 | Neural Engine | Load where the chip reports it, otherwise only on or off | Same |
 | Fan control | On Macs with fans | Off until Vela knows the chip |
 | Battery | On MacBooks | On MacBooks |
@@ -73,7 +83,7 @@ Vela runs on every Mac with Apple silicon that has macOS 26 or later. So far it 
 When a value can't be read, Vela says so in the panel, and Settings > About lists what is estimated or missing on your Mac.
 Good to know:
 
-- **GPU cores:** macOS reports the GPU as a whole, so no app can show the load of each core.
+- **GPU cores:** macOS reports the load of the GPU as a whole, not of each core, so Vela can't show cores separately.
 - **Neural Engine (NPU) load** is an estimate, because macOS has no exact figure. Vela uses how much of the time the Neural
   Engine needs fast memory.
 - **MacBook Air and MacBook Neo** have no fans, so the fan section is hidden.
