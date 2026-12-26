@@ -28,8 +28,14 @@ A native system monitor for the macOS menu bar.
 
 You need macOS 26 or later on a Mac with Apple silicon.
 
-1. Download `Vela-<version>.zip` from [Releases](https://github.com/choyshaowei/vela/releases), open it, and move Vela to
-   Applications.
+1. Install Vela with [Homebrew](https://brew.sh):
+
+   ```sh
+   brew install --cask choyshaowei/tap/vela
+   ```
+
+   Or download `Vela-<version>.zip` from [Releases](https://github.com/choyshaowei/vela/releases), open it, and move Vela
+   to Applications.
 2. Open Vela. macOS blocks it the first time, because Vela isn't on the App Store or notarized by Apple. Click **Done**.
 3. Go to **System Settings > Privacy & Security**, scroll down to Security, and click **Open Anyway**. Enter your login
    password if macOS asks for it.
