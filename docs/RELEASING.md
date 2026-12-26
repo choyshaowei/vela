@@ -18,6 +18,9 @@ The version comes from the last tag, so there is no number to change in the proj
 `Config/Shared.xcconfig`. If a check fails, nothing is published.
 People see the new version when they click **Check for Updates**.
 
+`main` accepts changes only through pull requests, from maintainers too. The `test` and `title` checks must pass, and every
+review comment must be resolved. Published releases and their tags can't be changed, so fix a bad release with a new one.
+
 To try the release build without publishing, open **Actions > CI > Run workflow** and leave "Publish" off. It builds
 only when a change since the last release calls for a new version. Turn "Publish" on to release changes that are already on
 `main`.
