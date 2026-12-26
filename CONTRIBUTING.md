@@ -16,9 +16,9 @@ You need an Apple silicon Mac with macOS 26 or later and Xcode 27. You don't nee
 are signed for your own Mac only.
 
 1. Fork the repository on GitHub, then clone your fork.
-2. Open `Vela.xcodeproj` and press Run. The app is named Vela Dev and keeps its own settings.
+2. Open `Vela.xcodeproj`, choose the **Vela** scheme and press Run. The app is named Vela Dev and keeps its own settings.
 
-To sign with your own certificate, create `Config/Local.xcconfig`, which git ignores:
+To sign Debug builds with your own certificate, create `Config/Local.xcconfig`, which git ignores:
 
 ```
 CODE_SIGN_IDENTITY = Apple Development
@@ -33,6 +33,7 @@ Vela Dev installs its own fan helper. Remove it in Settings > Fans when you fini
 |---|---|
 | `App` | The app itself: menu bar item, windows and actions |
 | `Widgets` | The widget extension, which reads the Mac by itself because it is sandboxed |
+| `FanHelper` | The small program that changes fan speeds. It runs as root |
 | `Shared` | The text of the app and the widgets, ready to translate |
 | `Packages/VelaKit/Sources/VelaCore` | Readings, settings, formatting and the sampler. No UI |
 | `Packages/VelaKit/Sources/VelaSystem` | Everything that reads the Mac |
@@ -66,12 +67,12 @@ By contributing, you agree that your work is released under the [MIT license](LI
 
 ## Guidelines
 
-- Readers return nil when a value isn't available. Vela should hide a value, never crash or guess.
+- Readers return nil when a value isn't available. Vela says that a value is missing or estimated, and never crashes or
+  makes one up.
 - Keep readings cheap, because they run every few seconds all day.
 - Don't add third-party dependencies or Intel code. macOS 28 won't open Intel code, and `scripts/check_architectures.sh`
   checks for it.
 - Remove names, addresses and serial numbers from any sample output you add to a test.
-
 - Don't copy code, tables or translations from other projects unless the license allows it and you add them to
   [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - Take extra care with `FanHelper` and `VelaSystem/Fans`. That code runs as root and must always give the fans back to macOS.

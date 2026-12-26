@@ -14,7 +14,8 @@ cd ~/Downloads
 shasum -a 256 -c Vela-*.zip.sha256
 ```
 
-It should end with `OK`. If Safari already opened the zip for you, look for it in the Trash.
+It should end with `OK`. If Safari already opened the zip for you, move it from the
+Trash back to Downloads first.
 
 ## 2. Move it to Applications
 
@@ -22,13 +23,13 @@ Open the zip and drag Vela to your Applications folder before you open it.
 
 ## 3. Open it the first time
 
-macOS blocks Vela the first time with a message like "Apple cannot check Vela for malicious software".
+macOS blocks Vela the first time. The message says "Vela" Not Opened, and that Apple could not verify it is free of malware.
 
 1. Click **Done**. Don't click Move to Trash.
 2. Open **System Settings > Privacy & Security** and scroll down to **Security**.
 3. Next to the message about Vela, click **Open Anyway**. The button stays for about an hour after you try to open Vela, so
    open Vela again if it's gone.
-4. Enter your login password if macOS asks, then confirm that you want to open it.
+4. Confirm that you want to open it, and enter your login password if macOS asks.
 
 After that, Vela opens normally. You repeat this once for each new version.
 
@@ -46,8 +47,9 @@ You never need to turn off Gatekeeper or run a command to install Vela. Don't fo
 ## Fan control (optional)
 
 Vela can show fan speeds without any extra setup. To change them, go to Settings > Fans and install the fan helper, which
-needs an administrator password. Read [how fan control works](../README.md#fan-control) first. After each update, Vela asks
-you to update the helper too.
+needs an administrator password. Read [how fan control works](../README.md#fan-control) first.
+
+After each update, go to Settings > Fans again and click **Update…**. Until then, macOS controls the fans.
 
 ## Update
 

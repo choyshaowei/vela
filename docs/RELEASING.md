@@ -14,11 +14,13 @@ change since the last release, and publishes a new version if one of them calls 
 | any type with `!` | `feat!: require macOS 27` | 2.0.0 |
 | `docs`, `test`, `chore`, `ci`, `refactor` or `build` | `docs: explain widgets` | No release |
 
-The version comes from the last tag, so there is no number to change in the project. If a check fails, nothing is published.
+The version comes from the last tag, so there is no number to change in the project. Builds from Xcode keep the number in
+`Config/Shared.xcconfig`. If a check fails, nothing is published.
 People see the new version when they click **Check for Updates**.
 
-To try the release build without publishing, open **Actions > CI > Run workflow** and leave "Publish" off. Turn it on to
-publish changes that are already on `main`.
+To try the release build without publishing, open **Actions > CI > Run workflow** and leave "Publish" off. It builds
+only when a change since the last release calls for a new version. Turn "Publish" on to release changes that are already on
+`main`.
 
 Try the app yourself before you merge a change to fan control, the installer or the panel, because no check covers those on
 real hardware.
@@ -92,5 +94,9 @@ still asks for a password after each update, because Vela compares the installed
 
 ## Publishing a fork
 
-Change `VELA_BUNDLE_ID` in `Config/Shared.xcconfig` and `Config/Debug.xcconfig`, and the repository address in
-`UpdateChecker.swift`. Otherwise your app shares settings with Vela and looks for Vela's updates.
+1. Change `VELA_BUNDLE_ID` in `Config/Shared.xcconfig` and `Config/Debug.xcconfig`.
+2. Replace `choyshaowei` and `vela` everywhere in `UpdateChecker.swift`, including `isTrusted`, and in
+   `.github/workflows/ci.yml` and `.github/release-notes.md`.
+3. Push a first tag, such as `v1.0.0`, because automatic releases count up from the last one.
+
+Otherwise your app shares settings with Vela and looks for Vela's updates.

@@ -15,7 +15,8 @@ A native system monitor for the macOS menu bar.
 
 ## Features
 
-- **Menu bar:** CPU, GPU, Neural Engine, memory, network, disk, battery and fans. Choose the order, icons, graphs and values for each.
+- **Menu bar:** CPU, GPU, Neural Engine, memory, network, disk, battery and fans. Choose the order, icons and
+  values for each, and graphs for the live ones.
 - **Panel:** live graphs, temperatures, the busiest processes, disks you can eject, and Bluetooth battery levels. Click a
   tile for more detail.
 - **Widgets:** CPU, memory, battery and network, for the desktop and Notification Center.
@@ -42,7 +43,7 @@ If the menu bar item is hidden, open Vela again from Finder to get to Settings.
 
 Fan control is off until you install its helper in Settings > Fans, which needs an administrator password. macOS lets only
 root change fan speeds, so the helper runs as root, but only while Vela controls the fans. It accepts requests only from the
-copy of Vela that installed it, so it asks for the password again after each update.
+copy of Vela that installed it, so after each update you click **Update…** in Settings > Fans and enter the password again.
 
 Apple doesn't support third-party fan control, so use it with care. The helper limits the risk:
 
@@ -52,7 +53,7 @@ Apple doesn't support third-party fan control, so use it with care. The helper l
 - It gives the fans back to macOS when Vela quits or crashes, before sleep, and when it can't read the CPU temperature.
   If the hardware refuses, it keeps trying and runs the fans at full speed meanwhile.
 
-It has only been tried on an M3 Max. To remove it, use Settings > Fans > Remove before you delete
+It has only been tried on an M3 Max. To remove it, click **Remove…** in Settings > Fans before you delete
 Vela, because macOS doesn't remove it with the app.
 
 ## Supported Macs
@@ -96,7 +97,7 @@ cd vela
 open Vela.xcodeproj
 ```
 
-Press Run. Debug builds are named Vela Dev and keep their own settings, so they can run beside the released app.
+Choose the Vela scheme and press Run. Debug builds are named Vela Dev and keep their own settings, so they can run beside the released app.
 Maintainers can find the signing and release steps in [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Languages
