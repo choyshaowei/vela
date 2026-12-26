@@ -5,6 +5,7 @@ on:
     branches: [main]
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -15,8 +16,8 @@ concurrency:
 
 jobs:
   test:
-    # Skipped while the repository is private or the pull request is a draft, because macOS runners are costly.
-    if: ${{ !github.event.repository.private && !github.event.pull_request.draft }}
+    # Skipped for drafts and private copies, because macOS runners are costly. It can still be started by hand.
+    if: ${{ github.event_name == 'workflow_dispatch' || (!github.event.repository.private && !github.event.pull_request.draft) }}
     runs-on: xcode-27
     timeout-minutes: 30
     steps:
