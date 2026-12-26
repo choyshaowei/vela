@@ -76,6 +76,8 @@ final class PerformanceReport {
     }
 
     private static let listKey = "IOReportChannels"
+    /// Longer gaps, such as sleep, would hide what is happening now behind an average.
+    private static let longestGap = Duration.seconds(30)
     private static let countFormat: Int32 = 1
     private static let stateFormat: Int32 = 2
 
@@ -110,12 +112,12 @@ final class PerformanceReport {
         self.channels = channels
     }
 
-    /// Returns what changed since the last call and how long that was, or nil on the first call.
+    /// Returns what changed since the last call and how long that was, or nil on the first call and after a long gap.
     func changes() -> (channels: [Channel], seconds: Double)? {
         guard let samples = library.createSamples(subscription, channels, nil)?.takeRetainedValue() else { return nil }
         let now = ContinuousClock.now
         defer { last = (samples, now) }
-        guard let last, let delta = library.createDelta(last.samples, samples, nil)?.takeRetainedValue() else { return nil }
+        guard let last, now - last.time <= Self.longestGap, let delta = library.createDelta(last.samples, samples, nil)?.takeRetainedValue() else { return nil }
         let list = (delta as NSDictionary)[Self.listKey] as? [NSDictionary] ?? []
         let elapsed = (now - last.time) / .seconds(1)
         return elapsed > 0 ? (list.compactMap(channel), elapsed) : nil
