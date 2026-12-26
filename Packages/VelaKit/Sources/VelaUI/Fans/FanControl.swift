@@ -60,7 +60,7 @@ public final class FanControl {
     /// Hands the fans to macOS while the Mac sleeps. The hardware forgets manual control during sleep anyway.
     public func suspend() {
         isSuspended = true
-        restart()
+        restart(after: .zero)
     }
 
     public func resume() {
@@ -101,7 +101,7 @@ public final class FanControl {
     }
 
     /// Sends the policy, then keeps sending it to follow the helper's status and to recover if it restarts.
-    private func restart() {
+    private func restart(after delay: Duration = .milliseconds(100)) {
         updates?.cancel()
         updates = nil
         isUnreachable = false
@@ -115,7 +115,7 @@ public final class FanControl {
             return
         }
         updates = Task {
-            try? await Task.sleep(for: .milliseconds(100))
+            if delay > .zero { try? await Task.sleep(for: delay) }
             while !Task.isCancelled {
                 await send(wanted)
                 if !mayControlFans { return finish() }
