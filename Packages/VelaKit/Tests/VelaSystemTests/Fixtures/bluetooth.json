@@ -1,0 +1,43 @@
+{
+  "SPBluetoothDataType" : [
+    {
+      "controller_properties" : {
+        "controller_address" : "00:00:00:00:00:00",
+        "controller_state" : "attrib_on"
+      },
+      "device_connected" : [
+        {
+          "Example Mouse" : {
+            "device_address" : "00:00:00:00:00:0A",
+            "device_minorType" : "Mouse"
+          }
+        },
+        {
+          "Example AirPods" : {
+            "device_address" : "00:00:00:00:00:02",
+            "device_batteryLevelCase" : "97%",
+            "device_batteryLevelLeft" : "68%",
+            "device_batteryLevelRight" : "66%",
+            "device_minorType" : "Headphones"
+          }
+        },
+        {
+          "Example Keyboard" : {
+            "device_address" : "00:00:00:00:00:03",
+            "device_batteryLevelMain" : "85%",
+            "device_minorType" : "Keyboard"
+          }
+        }
+      ],
+      "device_not_connected" : [
+        {
+          "Example Speaker" : {
+            "device_address" : "00:00:00:00:00:04",
+            "device_batteryLevelMain" : "50%",
+            "device_minorType" : "Speaker"
+          }
+        }
+      ]
+    }
+  ]
+}

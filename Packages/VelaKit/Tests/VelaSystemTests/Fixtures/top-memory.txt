@@ -1,0 +1,9 @@
+Processes: 612 total, 3 running, 609 sleeping, 3120 threads 
+2026/01/01 09:00:00
+
+PID    MEM    COMMAND
+501    1018M  Example Browser 
+502    1.5G+  Example Editor
+503    1152K- Example Helper (
+504    0B     exampled
+505    N/A    Example Unknown

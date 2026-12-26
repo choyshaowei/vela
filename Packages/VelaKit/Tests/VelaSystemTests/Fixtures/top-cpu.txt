@@ -1,0 +1,28 @@
+Processes: 612 total, 3 running, 609 sleeping, 3120 threads 
+2026/01/01 09:00:00
+Load Avg: 2.41, 2.66, 2.03 
+CPU usage: 11.43% user, 3.84% sys, 84.72% idle 
+PhysMem: 23G used (2903M wired, 1899M compressor), 950M unused.
+
+PID    %CPU COMMAND
+501    0.0  Example Browser 
+0      0.0  kernel_task
+Processes: 612 total, 3 running, 609 sleeping, 3120 threads 
+2026/01/01 09:00:03
+Load Avg: 2.41, 2.66, 2.03 
+CPU usage: 11.43% user, 3.84% sys, 84.72% idle 
+
+PID    %CPU  COMMAND         
+501    62.0  Example Browser 
+0      9.0   kernel_task     
+Processes: 613 total, 4 running, 609 sleeping, 3125 threads 
+2026/01/01 09:00:06
+Load Avg: 2.41, 2.66, 2.03 
+CPU usage: 21.43% user, 3.84% sys, 74.72% idle 
+
+PID    %CPU  COMMAND         
+501    100.0 Example Browser 
+502    394.4 Café 日本 app     
+0      9.0   kernel_task     
+503*   5.5   Example Helper (
+1      0.4   launchd         
