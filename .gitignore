@@ -1,0 +1,13 @@
+.DS_Store
+.build/
+build/
+DerivedData/
+dist/
+xcuserdata/
+*.xcuserstate
+.swiftpm/
+.env
+*.p12
+*.p8
+*.mobileprovision
+Config/Local.xcconfig
