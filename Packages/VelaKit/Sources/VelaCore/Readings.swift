@@ -154,7 +154,11 @@ public struct BatteryReading: Equatable, Sendable {
     public var cycleCount: Int?
     public var condition: Condition
 
+    /// The share of the original capacity that macOS reports, which is smoother than the measured one.
+    public var reportedHealth: Double?
+
     public var health: Double? {
+        if let reportedHealth { return reportedHealth }
         guard let maxCapacity, let designCapacity, designCapacity > 0 else { return nil }
         return min(Double(maxCapacity) / Double(designCapacity), 1)
     }

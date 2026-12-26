@@ -10,6 +10,7 @@ public struct LiveSystem: SystemSource {
     private let networkReader = NetworkReader()
     private let diskReader = DiskReader()
     private let batteryReader = BatteryReader()
+    private let batteryHealthReader = BatteryHealthReader()
     private let sensorReader = SensorReader()
     private let bluetoothReader = BluetoothReader()
     private let processMonitor = ProcessMonitor()
@@ -23,9 +24,14 @@ public struct LiveSystem: SystemSource {
     public func network(interface: String?) async -> NetworkReading? { await networkReader.read(interface: interface) }
     public func networkInterfaces() async -> [NetworkInterface] { await networkReader.interfaces() }
     public func volumes() async -> [Volume] { await diskReader.read() }
-    public func battery() async -> BatteryReading? { await batteryReader.read() }
     public func sensors() async -> SensorReading? { await sensorReader.read() }
     public func bluetoothDevices() async -> [BluetoothDevice] { await bluetoothReader.read() }
+
+    public func battery() async -> BatteryReading? {
+        guard var reading = await batteryReader.read() else { return nil }
+        if let health = await batteryHealthReader.current() { reading.apply(health) }
+        return reading
+    }
 
     public func topProcesses(
         by component: Component, limit: Int, interval: Duration
