@@ -62,7 +62,7 @@ struct FanSettings: View {
                     .symbolRenderingMode(.multicolor)
             }
         } footer: {
-            Text("Only an administrator can change fan speeds, so Vela installs a small helper for it. It runs only while Vela controls the fans.")
+            Text("Only an administrator can change fan speeds, so Vela installs a small helper for it. It runs while Vela controls the fans, and for a moment when your Mac starts.")
         }
     }
 

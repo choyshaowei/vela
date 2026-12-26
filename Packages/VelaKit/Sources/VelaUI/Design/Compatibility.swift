@@ -23,7 +23,7 @@ struct Compatibility: Equatable {
             if value == nil { unavailable.append(name) }
             if store.sensors?.estimatedTemperatures.contains(component) == true { estimated.append(name) }
         }
-        if store.sensors?.systemPower == nil { unavailable.append(String(localized: "System power")) }
+        if store.sensors?.systemPower == nil { unavailable.append(String(localized: "system power")) }
     }
 
     var lines: [String] {

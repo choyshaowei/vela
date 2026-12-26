@@ -29,7 +29,7 @@ struct PanelRow<Accessory: View>: View {
                 }
             }
             .lineLimit(1)
-            Spacer(minLength: 0)
+            .frame(maxWidth: .infinity, alignment: .leading)
             if let level {
                 CapacityBar(fraction: level).tint(levelTint).frame(width: 48)
             }
@@ -131,7 +131,7 @@ struct DisclosureChevron: View {
     var body: some View {
         Image(systemName: "chevron.forward")
             .font(.system(size: 8, weight: .bold))
-            .foregroundStyle(.tertiary)
+            .foregroundStyle(.secondary)
             .rotationEffect(.degrees(isExpanded ? 90 : 0))
             .animation(reduceMotion ? nil : .snappy(duration: 0.2), value: isExpanded)
     }
@@ -162,7 +162,7 @@ extension BluetoothDevice {
         return BatteryPart.allCases.compactMap { part in
             guard let charge = batteries[part], let letter = part.shortTitle else { return nil }
             return String(localized: letter) + " " + Format.percent(charge)
-        }.joined(separator: "  ")
+        }.joined(separator: " ")
     }
 }
 

@@ -97,13 +97,16 @@ struct MemoryBar: View {
 
 struct CoreBars: View {
     let cores: [Double]
+    @Environment(\.colorSchemeContrast) private var contrast
 
     var body: some View {
         HStack(alignment: .bottom, spacing: 3) {
             ForEach(Array(cores.enumerated()), id: \.offset) { _, usage in
                 GeometryReader { proxy in
                     ZStack(alignment: .bottom) {
-                        RoundedRectangle(cornerRadius: 2).fill(.quaternary)
+                        RoundedRectangle(cornerRadius: 2)
+                            .fill(contrast == .increased ? AnyShapeStyle(.primary.opacity(0.08)) : AnyShapeStyle(.quaternary))
+                            .strokeBorder(.primary.opacity(contrast == .increased ? 0.6 : 0))
                         RoundedRectangle(cornerRadius: 2)
                             .fill(.tint)
                             .frame(height: proxy.size.height * min(max(usage, 0.04), 1))

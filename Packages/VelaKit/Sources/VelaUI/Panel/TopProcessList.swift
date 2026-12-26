@@ -81,6 +81,7 @@ private struct ProcessRow: View {
     let reveal: () -> Void
     let requestTermination: (_ force: Bool) -> Void
     @State private var isHovered = false
+    @FocusState private var isMenuFocused: Bool
 
     var body: some View {
         HStack(spacing: 8) {
@@ -95,7 +96,8 @@ private struct ProcessRow: View {
                 .menuIndicator(.hidden)
                 .foregroundStyle(.secondary)
                 .fixedSize()
-                .opacity(isHovered ? 1 : 0)
+                .focused($isMenuFocused)
+                .opacity(isHovered || isMenuFocused ? 1 : 0)
                 .accessibilityHidden(true)
             Text(process.usage.text).monospacedDigit().foregroundStyle(.secondary)
         }

@@ -9,14 +9,20 @@ struct MetricTile: View {
     @State private var isHovered = false
 
     var body: some View {
-        Button(action: toggle) { label }
-            .buttonStyle(.plain)
-            .allowsHitTesting(summary.canExpand)
-            .contentShape(.focusEffect, .rect(cornerRadius: Design.cardCornerRadius))
-            .onHover { isHovered = $0 }
-            .accessibilityLabel(Text(summary.component.title))
-            .accessibilityValue(summary.accessibilityValue)
-            .accessibilityHint(isExpanded ? Text("Hides details") : Text("Shows details"))
+        if summary.canExpand {
+            Button(action: toggle) { label }
+                .buttonStyle(.plain)
+                .contentShape(.focusEffect, .rect(cornerRadius: Design.cardCornerRadius))
+                .onHover { isHovered = $0 }
+                .accessibilityLabel(Text(summary.component.title))
+                .accessibilityValue(summary.accessibilityValue)
+                .accessibilityHint(isExpanded ? Text("Hides details") : Text("Shows details"))
+        } else {
+            label
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(Text(summary.component.title))
+                .accessibilityValue(summary.accessibilityValue)
+        }
     }
 
     private var label: some View {
@@ -33,7 +39,7 @@ struct MetricTile: View {
             .lineLimit(1)
             .padding(.top, 10)
             value
-                .frame(height: 32, alignment: .leading)
+                .frame(height: 32, alignment: summary.hasData ? .leading : .topLeading)
                 .padding(.top, 2)
             Spacer(minLength: 0)
         }

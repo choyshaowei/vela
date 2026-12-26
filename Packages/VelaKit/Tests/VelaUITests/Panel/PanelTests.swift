@@ -101,7 +101,7 @@ struct CardSummaryTests {
         store.markChecked(.gpu)
         #expect(summary(.gpu, store).caption == "Not available on this Mac")
         #expect(summary(.cpu, store).details.first { $0.title.key == "Temperature" }?.value == "Not available")
-        #expect(Compatibility(store: store).unavailable == ["GPU", "CPU temperature", "GPU temperature", "System power"])
+        #expect(Compatibility(store: store).unavailable == ["GPU", "CPU temperature", "GPU temperature", "system power"])
     }
 
     @Test func estimatesAreLabelled() {

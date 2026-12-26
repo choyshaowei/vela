@@ -161,7 +161,7 @@ struct CardSummary {
         rates = [MetricField.networkUpload, .networkDownload].map {
             MenuBarValue(field: $0, settings: settings, store: store)
         }
-        caption = network.interface?.name
+        caption = network.interface?.name ?? String(localized: "Offline")
         if let interface = network.interface {
             details.append(Stat(title: "Interface", value: "\(interface.name) (\(interface.id))"))
         }
