@@ -1,0 +1,31 @@
+name: Missing or wrong sensor
+description: A temperature or fan is missing or wrong on your Mac
+labels: [sensors]
+body:
+  - type: input
+    id: chip
+    attributes:
+      label: Mac and chip
+      description: Run "sysctl -n machdep.cpu.brand_string" in Terminal to see the chip.
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Vela version
+      description: It's in Settings > About.
+    validations:
+      required: true
+  - type: textarea
+    id: values
+    attributes:
+      label: What does Vela show, and what should it show?
+      description: Values when the Mac is idle and when it's busy help the most. Say which app you compared with.
+    validations:
+      required: true

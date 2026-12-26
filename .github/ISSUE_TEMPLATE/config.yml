@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question or idea
+    url: https://github.com/choyshaowei/vela/discussions
+    about: Ask for help or suggest something in Discussions.
+  - name: Security problem
+    url: https://github.com/choyshaowei/vela/security/advisories/new
+    about: Report it privately, not in a public issue.
+  - name: macOS won't open Vela
+    url: https://github.com/choyshaowei/vela/blob/main/docs/INSTALL.md#3-open-it-the-first-time
+    about: This is expected the first time. The installation guide shows what to click.

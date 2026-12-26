@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in Vela is broken or looks wrong
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Please search the open issues first. Hide names, addresses and serial numbers in anything you attach.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: A screenshot helps if something looks wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen?
+      placeholder: |
+        1. Open the panel
+        2. Click the CPU tile
+        3. ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Where is it?
+      options: [Menu bar, Panel, Settings, Widgets, Fan control, Installing or updating, Somewhere else]
+    validations:
+      required: true
+  - type: input
+    id: mac
+    attributes:
+      label: Mac and chip
+      placeholder: MacBook Pro, M3 Max
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+      placeholder: "27.3"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Vela version
+      description: It's in Settings > About.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Crash report
+      description: If Vela crashed, open Console, choose Crash Reports, and paste the one for Vela. Remove anything private.
+      render: text
