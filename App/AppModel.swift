@@ -11,7 +11,7 @@ final class AppModel {
     let store = SystemStore()
     let launchAtLogin = LaunchAtLogin()
     let updates = UpdateChecker()
-    let fanControl = FanControl(service: FanHelperConnection().client)
+    let fanControl = FanControl(service: .live)
     let sampler: Sampler
 
     init() {

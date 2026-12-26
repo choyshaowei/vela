@@ -118,13 +118,11 @@ struct FanHelperInstaller {
 enum FanHelperError: LocalizedError {
     case unsigned
     case script(String)
-    case unreachable
 
     var errorDescription: String? {
         switch self {
         case .unsigned: String(localized: "This copy of Vela has no valid signature, so it can't install the helper.")
         case .script(let message): String(localized: "The helper could not be changed. \(message)")
-        case .unreachable: String(localized: "Vela can't reach its fan helper.")
         }
     }
 }
