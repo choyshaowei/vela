@@ -42,15 +42,16 @@ If the menu bar item is hidden, open Vela again from Finder to get to Settings.
 ## Fan control
 
 Fan control is off until you install its helper in Settings > Fans, which needs an administrator password. macOS lets only
-root change fan speeds, so the helper runs as root, but only while Vela controls the fans. It accepts requests only from the
-copy of Vela that installed it, so after each update you click **Update…** in Settings > Fans and enter the password again.
+root change fan speeds, so the helper runs as root while Vela controls the fans, and for a moment when your Mac starts, to
+give back fans after a crash. It accepts requests only from the copy of Vela that installed it, so after each update you
+click **Update…** in Settings > Fans and enter the password again.
 
 Apple doesn't support third-party fan control, so use it with care. The helper limits the risk:
 
 - It keeps every fan between its slowest and fastest rated speed, and controls all fans together.
 - It runs the fans at full speed when the CPU or GPU reaches 95 °C, when a single core reaches 105 °C, or when
   macOS reports serious thermal pressure.
-- It gives the fans back to macOS when Vela quits or crashes, before sleep, and when it can't read the CPU temperature.
+- It gives the fans back to macOS when Vela quits or crashes, when the Mac goes to sleep, and when it can't read the CPU temperature.
   If the hardware refuses, it keeps trying and runs the fans at full speed meanwhile.
 
 It has only been tried on an M3 Max. To remove it, click **Remove…** in Settings > Fans before you delete
@@ -78,7 +79,7 @@ Good to know:
 - **MacBook Air and MacBook Neo** have no fans, so the fan section is hidden.
 - **Mac Studio with M5 Ultra:** some owners of these Macs see no system power, and their GPU driver can report 0% under load.
   Vela corrects the second when it can.
-- **Battery health and network rates** can differ slightly from Apple's own figures, which apps can't read exactly.
+- **Network rates** can differ slightly from Apple's own figures, because macOS rounds the counters that apps can read.
 
 ## Contributing
 
