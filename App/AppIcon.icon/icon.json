@@ -1,0 +1,80 @@
+{
+  "fill": {
+    "linear-gradient": [
+      "display-p3:0.16000,0.42000,0.86000,1.00000",
+      "display-p3:0.05000,0.13000,0.38000,1.00000"
+    ]
+  },
+  "groups": [
+    {
+      "layers": [
+        {
+          "image-name": "pulse.svg",
+          "name": "Pulse",
+          "glass": false,
+          "fill": {
+            "solid": "display-p3:0.45000,0.90000,0.95000,1.00000"
+          }
+        }
+      ],
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.5
+      }
+    },
+    {
+      "layers": [
+        {
+          "image-name": "mainsail.svg",
+          "name": "Mainsail",
+          "glass": true,
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "linear-gradient": [
+                  "display-p3:0.45000,0.68000,1.00000,1.00000",
+                  "display-p3:0.16000,0.36000,0.85000,1.00000"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "image-name": "jib.svg",
+          "name": "Jib",
+          "glass": true,
+          "opacity": 0.8,
+          "fill-specializations": [
+            {
+              "appearance": "dark",
+              "value": {
+                "linear-gradient": [
+                  "display-p3:0.45000,0.68000,1.00000,1.00000",
+                  "display-p3:0.16000,0.36000,0.85000,1.00000"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": true,
+        "value": 0.3
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "macOS"
+    ]
+  }
+}
